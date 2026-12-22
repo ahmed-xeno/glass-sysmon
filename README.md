@@ -51,3 +51,7 @@ Code: `src/collect.rs` reads the data, `src/state.rs` keeps history and alerts, 
 the screens, `src/glass.rs` holds the frosted-glass look. All colors are at the top of `glass.rs`;
 the spheres are only used where the desktop cannot be read. The fonts are Poppins and, for small labels, Barlow (SIL Open Font License, see `assets/`); Poppins has
 its line height reduced and Barlow uses its equal-width digits.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The fonts in `assets/` are under the SIL Open Font License.
