@@ -3,6 +3,8 @@
 A Linux system monitor in Rust: CPU, NVIDIA and Intel GPUs, memory, disks, network, fans,
 battery, every temperature sensor, and processes, in one window. Updates once a second.
 
+![The Overview tab: glass cards with temperatures, load, storage, processes and charts, with colored spheres on the wallpaper showing through](docs/screenshot.png)
+
     cargo run --release                          # open the window
     ./target/release/sysmon --dump               # print every reading once
     ./target/release/sysmon --screenshot DIR     # save an image (PPM) of each tab; keep the window visible
