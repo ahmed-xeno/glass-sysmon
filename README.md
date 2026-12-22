@@ -5,6 +5,20 @@ battery, every temperature sensor, and processes, in one window. Updates once a 
 
 ![The Overview tab: glass cards with temperatures, load, storage, processes and charts, with colored spheres on the wallpaper showing through](docs/screenshot.png)
 
+## Install
+
+Download `glass-sysmon-*-linux-x86_64.tar.gz` from the
+[latest release](https://github.com/ahmed-xeno/glass-sysmon/releases/latest), then:
+
+    tar xf glass-sysmon-*-linux-x86_64.tar.gz
+    cd glass-sysmon-*-linux-x86_64
+    ./install.sh        # adds "Glass System Monitor" to your app menu, or just run ./sysmon
+
+It needs 64-bit x86 Linux with glibc 2.35 or newer (Ubuntu 22.04 or later). To remove it, delete `~/.local/bin/sysmon`, `~/.local/share/applications/sysmon.desktop` and
+`~/.local/share/icons/hicolor/scalable/apps/sysmon.svg`.
+
+## Build from source
+
     cargo run --release                          # open the window
     ./target/release/sysmon --dump               # print every reading once
     ./target/release/sysmon --screenshot DIR     # save an image (PPM) of each tab; keep the window visible

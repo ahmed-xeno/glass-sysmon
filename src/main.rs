@@ -19,6 +19,8 @@ fn main() -> eframe::Result {
     let shots = match args.iter().map(String::as_str).collect::<Vec<_>>()[..] {
         [] => None,
         ["--dump"] => {
+            // Stop quietly when the output is piped into something like `head`.
+            unsafe { libc::signal(libc::SIGPIPE, libc::SIG_DFL) };
             let mut c = Collector::new();
             c.sample();
             thread::sleep(INTERVAL);

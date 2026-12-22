@@ -1,11 +1,16 @@
 #!/bin/sh
-# Builds the app and adds it to the app menu of the current user. Run again after changing the code.
+# Adds the app to the app menu of the current user, building it first when run from the source code.
 set -eu
 cd "$(dirname "$0")"
-command -v cargo >/dev/null || PATH="$HOME/.cargo/bin:$PATH"
-cargo build --release
+if [ -f sysmon ]; then
+    bin=sysmon # ready-made program from a release download
+else
+    command -v cargo >/dev/null || PATH="$HOME/.cargo/bin:$PATH"
+    cargo build --release
+    bin=target/release/sysmon
+fi
 data="${XDG_DATA_HOME:-$HOME/.local/share}"
-install -Dm755 target/release/sysmon "$HOME/.local/bin/sysmon"
+install -Dm755 "$bin" "$HOME/.local/bin/sysmon"
 install -Dm644 assets/sysmon.svg "$data/icons/hicolor/scalable/apps/sysmon.svg"
 mkdir -p "$data/applications"
 cat > "$data/applications/sysmon.desktop" <<END
